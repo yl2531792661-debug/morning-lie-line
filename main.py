@@ -11,12 +11,15 @@ Winner: angle 1. The specific 9:40 timestamp is the remembered detail, and the d
 import os
 from pathlib import Path
 
+# Final line; the 9:40 timestamp is the detail that makes it believable.
 ENTRY = "I tell myself I'll just check my phone for one minute, then somehow it's 9:40 and I'm fully dressed except for the will to live."
 
 
 def main() -> None:
     assert 1 <= len(ENTRY) <= 240, "entry must be 1-240 characters"
     assert "\n" not in ENTRY, "entry must be one line"
+    # Revised after running it: one sentence means one full stop, at the end.
+    assert ENTRY.count(".") == 1 and ENTRY.endswith("."), "entry must be one sentence"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
